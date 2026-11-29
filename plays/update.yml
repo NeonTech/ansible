@@ -3,19 +3,41 @@
   serial: 1
   become: true
   tasks:
-    - name: Update non-Proxmox Debian hosts
-      when: >-
-        'pve' not in group_names and 'pbs' not in group_names
-        and ansible_facts['distribution'] == 'Debian'
+    - name: Update Debian hosts
+      when: ansible_facts['distribution'] == 'Debian'
       block:
         - name: Perform apt-get dist-upgrade
           ansible.builtin.apt:
             update_cache: true
             upgrade: dist
         - name: Check if reboot is required
-          ansible.builtin.stat:
-            path: /var/run/reboot-required
+          ansible.builtin.shell:
+            # set -o pipefail would require using /bin/bash instead of /bin/sh
+            # noqa risky-shell-pipe
+            cmd: |
+              if [ -e /var/run/reboot-required ]; then
+                echo reboot
+                exit 0
+              fi
+
+              running=$(uname -r)
+              # Get latest installed kernel version:
+              # 1) List installed kernel images in /boot (e.g. /boot/vmlinuz-7.0.14-26-pve)
+              # 2) Strip path prefix to get kernel version (e.g. 7.0.14-26-pve)
+              # 3) Sort by kernel version
+              # 4) Get latest kernel version
+              # Empty when /boot has no kernel images (e.g. containers), in which case, a reboot is never required.
+              latest=$(ls -1 /boot/vmlinuz-* 2>/dev/null | sed 's|^/boot/vmlinuz-||' | sort -V | tail -n 1)
+
+              if [ -n "$latest" ] && [ "$latest" != "$running" ]; then
+                echo reboot
+              fi
           register: update_reboot_required
+          changed_when: false
         - name: Reboot
-          when: update_reboot_required.stat.exists
+          when: update_reboot_required.stdout == 'reboot'
           ansible.builtin.reboot:
+        - name: Verify successful service reboot
+          when: update_reboot_required.stdout == 'reboot'
+          ansible.builtin.pause:
+            minutes: 10
