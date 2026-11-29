@@ -22,6 +22,7 @@ if [ $verified = "true" ]; then
     REDISCLI_AUTH=$(cat /etc/redis/{{ redis_tls_acl_username }}.password) \
     redis-cli \
         --tls \
+        --tls-expected-peer-name "$RENEWED_DOMAINS" \
         --cacert "{{ redis_tls_ca }}" \
         --user "{{ redis_tls_acl_username }}" \
         config set tls-cert-file "{{ redis_tls_certificate }}"
