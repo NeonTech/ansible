@@ -1,5 +1,5 @@
 nginx_http:
-  budget.neontech.dev: |
+  actual.neontech.dev: |
     upstream actual {
       server localhost:5006;
       # Improve performance by keeping some connections alive.
@@ -9,7 +9,7 @@ nginx_http:
     server {
       listen 80;
       listen [::]:80;
-      server_name budget.neontech.dev;
+      server_name actual.neontech.dev;
 
       include acme_webroot;
 
@@ -21,7 +21,7 @@ nginx_http:
     server {
       listen 443 ssl;
       listen [::]:443 ssl;
-      server_name budget.neontech.dev;
+      server_name actual.neontech.dev;
 
       include ssl;
       include hsts;

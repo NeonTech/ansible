@@ -1,5 +1,5 @@
-- name: Budget
-  hosts: ct-budget
+- name: Actual
+  hosts: ct-actual
   gather_facts: false
   roles:
     - pve_lxc

@@ -19,8 +19,8 @@
 # region Applications
 - name: Authentik
   ansible.builtin.import_playbook: authentik.yml
-- name: Budget
-  ansible.builtin.import_playbook: budget.yml
+- name: Actual
+  ansible.builtin.import_playbook: actual.yml
 - name: Fluxcord
   ansible.builtin.import_playbook: fluxcord.yml
 - name: Git
