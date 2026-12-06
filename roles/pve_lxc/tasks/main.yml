@@ -6,6 +6,7 @@
         # API
         api_host: "{{ pve_lxc_api_host }}"
         api_port: "{{ pve_lxc_api_port }}"
+        ca_path: "{{ pve_lxc_api_ca_path }}"
         api_user: "{{ pve_lxc_api_user }}"
         api_token_id: "{{ pve_lxc_api_token_id }}"
         api_token_secret: "{{ pve_lxc_api_token }}"
@@ -23,6 +24,7 @@
         # API
         api_host: "{{ pve_lxc_api_host }}"
         api_port: "{{ pve_lxc_api_port }}"
+        ca_path: "{{ pve_lxc_api_ca_path }}"
         api_user: "{{ pve_lxc_api_user }}"
         api_token_id: "{{ pve_lxc_api_token_id }}"
         api_token_secret: "{{ pve_lxc_api_token }}"
@@ -68,6 +70,7 @@
         # API
         api_host: "{{ pve_lxc_api_host }}"
         api_port: "{{ pve_lxc_api_port }}"
+        ca_path: "{{ pve_lxc_api_ca_path }}"
         api_user: "{{ pve_lxc_api_user }}"
         api_token_id: "{{ pve_lxc_api_token_id }}"
         api_token_secret: "{{ pve_lxc_api_token }}"
@@ -83,6 +86,7 @@
         # API
         api_host: "{{ pve_lxc_api_host }}"
         api_port: "{{ pve_lxc_api_port }}"
+        ca_path: "{{ pve_lxc_api_ca_path }}"
         api_user: "{{ pve_lxc_api_user }}"
         api_token_id: "{{ pve_lxc_api_token_id }}"
         api_token_secret: "{{ pve_lxc_api_token }}"

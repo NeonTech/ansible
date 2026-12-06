@@ -31,22 +31,22 @@
     shell: /usr/sbin/nologin
     state: present
 
+- name: Uninstall old dependencies
+  ansible.builtin.apt:
+    name: python3-mysqldb
+    state: absent
+
 - name: Install MariaDB
   ansible.builtin.apt:
     update_cache: true
     name:
-      # pymysql does not use auth_socket plugin:
-      # https://github.com/ansible-collections/community.mysql/issues/721
-      # - python3-pymysql
-      - python3-mysqldb
+      - python3-pymysql
       - mariadb-server
     state: present
 
 - name: Configure remote "root" user
-  community.mysql.mysql_user:
-    # localhost uses auth_socket plugin
-    login_user: "{{ mariadb_username }}"
-    login_host: localhost
+  ansible.mariadb.mariadb_user:
+    login_unix_socket: /var/run/mysqld/mysqld.sock
     check_implicit_admin: true
     name: "{{ mariadb_username }}"
     host: "%"

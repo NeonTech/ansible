@@ -62,3 +62,15 @@ for public_environment_dir in "$public_ssh_dir"/*; do
     done
 done
 #endregion
+
+#region CA
+root_ca_path=roles/step_ca/files/certs/root_ca.crt
+root_ca_fingerprint=$(openssl x509 -in "$root_ca_path" -noout -fingerprint -sha256)
+# Delete "sha256 Fingerprint=" prefix, delete ":" characters, lowercase hexadecimal characters
+ca_fingerprint=$(printf "%s\n" "$root_ca_fingerprint" | cut -d= -f2 | tr -d ":" | tr "A-F" "a-f")
+ca_path=/usr/local/share/ca/$ca_fingerprint.crt
+if [ ! -f "$ca_path" ]; then
+    printf "Installing CA: %s\n" "$ca_path"
+    sudo install -D -m 0644 "$root_ca_path" "$ca_path"
+fi
+#endregion

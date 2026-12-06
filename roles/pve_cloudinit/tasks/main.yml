@@ -6,6 +6,7 @@
         # API
         api_host: "{{ pve_cloudinit_api_host }}"
         api_port: "{{ pve_cloudinit_api_port }}"
+        ca_path: "{{ pve_cloudinit_api_ca_path }}"
         api_user: "{{ pve_cloudinit_api_user }}"
         api_token_id: "{{ pve_cloudinit_api_token_id }}"
         api_token_secret: "{{ pve_cloudinit_api_token }}"
@@ -48,6 +49,7 @@
         # API
         api_host: "{{ pve_cloudinit_api_host }}"
         api_port: "{{ pve_cloudinit_api_port }}"
+        ca_path: "{{ pve_cloudinit_api_ca_path }}"
         api_user: "{{ pve_cloudinit_api_user }}"
         api_token_id: "{{ pve_cloudinit_api_token_id }}"
         api_token_secret: "{{ pve_cloudinit_api_token }}"
@@ -81,6 +83,7 @@
         # API
         api_host: "{{ pve_cloudinit_api_host }}"
         api_port: "{{ pve_cloudinit_api_port }}"
+        ca_path: "{{ pve_cloudinit_api_ca_path }}"
         api_user: "{{ pve_cloudinit_api_user }}"
         api_token_id: "{{ pve_cloudinit_api_token_id }}"
         api_token_secret: "{{ pve_cloudinit_api_token }}"
@@ -99,6 +102,7 @@
         # API
         api_host: "{{ pve_cloudinit_api_host }}"
         api_port: "{{ pve_cloudinit_api_port }}"
+        ca_path: "{{ pve_cloudinit_api_ca_path }}"
         api_user: "{{ pve_cloudinit_api_user }}"
         api_token_id: "{{ pve_cloudinit_api_token_id }}"
         api_token_secret: "{{ pve_cloudinit_api_token }}"
@@ -115,6 +119,7 @@
         # API
         api_host: "{{ pve_cloudinit_api_host }}"
         api_port: "{{ pve_cloudinit_api_port }}"
+        ca_path: "{{ pve_cloudinit_api_ca_path }}"
         api_user: "{{ pve_cloudinit_api_user }}"
         api_token_id: "{{ pve_cloudinit_api_token_id }}"
         api_token_secret: "{{ pve_cloudinit_api_token }}"
@@ -130,6 +135,7 @@
         # API
         api_host: "{{ pve_cloudinit_api_host }}"
         api_port: "{{ pve_cloudinit_api_port }}"
+        ca_path: "{{ pve_cloudinit_api_ca_path }}"
         api_user: "{{ pve_cloudinit_api_user }}"
         api_token_id: "{{ pve_cloudinit_api_token_id }}"
         api_token_secret: "{{ pve_cloudinit_api_token }}"

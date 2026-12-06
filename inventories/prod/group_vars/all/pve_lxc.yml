@@ -1,6 +1,7 @@
 # API
 pve_lxc_api_host: "{{ pve_api_host }}"
 pve_lxc_api_port: "{{ pve_api_port }}"
+pve_lxc_api_ca_path: "{{ pve_api_ca_path }}"
 pve_lxc_api_user: "{{ pve_api_user }}"
 pve_lxc_api_token_id: "{{ pve_api_token_id }}"
 pve_lxc_api_token: "{{ pve_api_token }}"

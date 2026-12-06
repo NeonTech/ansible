@@ -1,6 +1,7 @@
 # API
 pve_cloudinit_api_host: "{{ pve_api_host }}"
 pve_cloudinit_api_port: "{{ pve_api_port }}"
+pve_cloudinit_api_ca_path: "{{ pve_api_ca_path }}"
 pve_cloudinit_api_user: "{{ pve_api_user }}"
 pve_cloudinit_api_token_id: "{{ pve_api_token_id }}"
 pve_cloudinit_api_token: "{{ pve_api_token }}"

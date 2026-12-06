@@ -1,6 +1,7 @@
 # API
 pve_lxc_api_host: localhost
 pve_lxc_api_port: 8006
+pve_lxc_api_ca_path: null
 pve_lxc_api_user: root@pam
 pve_lxc_api_token_id: "{{ mandatory(msg='pve_lxc_api_token_id is required') }}"
 pve_lxc_api_token: "{{ mandatory(msg='pve_lxc_api_token (secret) is required') }}"
