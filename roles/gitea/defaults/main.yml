@@ -1,11 +1,11 @@
 # Version
-gitea_version: 28.3.0
+gitea_version: 28.4.0
 gitea_os: linux
 gitea_arch: amd64
 
 # Download
 gitea_download_filename: gitea-{{ gitea_version }}-{{ gitea_os }}-{{ gitea_arch }}
-gitea_download_checksum: sha256:5f834e8f04986f3b9206cf14743b5a6e6996ceddc238dac6409866ebda2a0686
+gitea_download_checksum: sha256:154e775bd6bb589fc14cd93a689d8fbc64090aaa3ec537f0e3af298b13c6d386
 
 # User
 gitea_user_name: gitea

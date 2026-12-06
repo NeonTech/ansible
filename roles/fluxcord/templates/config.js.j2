@@ -1,7 +1,27 @@
+// ███████╗██╗     ██╗   ██╗██╗  ██╗ ██████╗ ██████╗ ██████╗ ██████╗
+// ██╔════╝██║     ██║   ██║╚██╗██╔╝██╔════╝██╔═══██╗██╔══██╗██╔══██╗
+// █████╗  ██║     ██║   ██║ ╚███╔╝ ██║     ██║   ██║██████╔╝██║  ██║
+// ██╔══╝  ██║     ██║   ██║ ██╔██╗ ██║     ██║   ██║██╔══██╗██║  ██║
+// ██║     ███████╗╚██████╔╝██╔╝ ██╗╚██████╗╚██████╔╝██║  ██║██████╔╝
+// ╚═╝     ╚══════╝ ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚═════╝
+//
+// Hi there! You should go to https://fluxcord.jbcrn.dev/self-hosting
+// for how to self host Fluxcord.
+//
+// Having issues? Go to Fluxcord's support community at:
+// Discord   https://discord.jbcrn.dev
+// Fluxer    https://fluxer.gg/jbcrn
+// FluxFur   https://fluxfur.com/invite/fluxcord
+
 const Config = {
   // The base URL of the Fluxer API. Change this only if you're using a self-hosted instance.
   // FluxerAPIBaseURL: "https://example.com/api",
   FluxerAPIBaseURL: {{ fluxcord_fluxer_api_base_url | to_json }},
+
+  // Timeout for the Fluxer API. Value is in ms. Default value is 15s.
+  // Only change if your Fluxer instance has slow attachments uploads.
+  // For instance, if your self-hosting has to deal with slow network or storage.
+  FluxerAPITimeout: {{ fluxcord_fluxer_api_timeout }},
 
   // The path for the bot's data directory. Probably do not touch if you're using Docker.
   DataFolderPath: "/var/lib/fluxcord",
@@ -19,7 +39,9 @@ const Config = {
   // Example: "postgres://user:password@localhost:5432/fluxcord"
   PostgresConnectionString: {{ fluxcord_postgresql_connection | to_json }},
 
-  // The Discord bot token
+  // The Discord bot token. Optional: if you only bridge between Fluxer instances
+  // (or multiple self-hosted Fluxer instances), you can omit this entirely and
+  // Fluxcord runs without a Discord bot.
   DiscordBotToken: {{ fluxcord_discord_bot_token | to_json }},
 
   // Additional bot tokens for voice bridging multiple voice channels at the same time. Optional.
@@ -30,6 +52,31 @@ const Config = {
 
   // The Fluxer bot token
   FluxerBotToken: {{ fluxcord_fluxer_bot_token | to_json }},
+
+  // Multi-instance Fluxer support. Each entry runs its own bot client in this process.
+  // The entry with id "default" (or the legacy single-token fields above) is used
+  // wherever no explicit instance is specified. If FluxerInstances is set but has no
+  // "default" entry, one is synthesized from FluxerBotToken + FluxerAPIBaseURL above.
+  // FluxerInstances: [
+  //   {
+  //     id: "default",
+  //     token: "FLUXER_BOT_TOKEN",
+  //     FluxerAPIBaseURL: "https://api.fluxer.app",
+  //   },
+  //   {
+  //     id: "selfhosted",
+  //     token: "OTHER_FLUXER_BOT_TOKEN",
+  //     FluxerAPIBaseURL: "https://my-fluxer.example.com/api",
+  //   },
+  // ],
+  // Each entry can also override (per instance):
+  //   FluxerTempEmojiGuildId - REQUIRED for every instance; each instance needs
+  //     its own temporary emoji store community (bot startup fails without it).
+  //   FluxerBioStart - the bio prefix used on that instance's bot (falls back to
+  //     the root FluxerBioStart).
+  //   EmbedFooterContent - the embed footer used for embeds sent to that
+  //     instance (falls back to the root EmbedFooterContent).
+  // and set `discovery` / `instance` for self-hosted Fluxer connections.
 
   // The Fluxer temporary emoji store community ID
   FluxerTempEmojiGuildId: {{ fluxcord_fluxer_emoji_guild_id | to_json }},
@@ -49,7 +96,30 @@ const Config = {
   // The footer of every embed sent by Fluxcord. Optional.
   EmbedFooterContent: {{ fluxcord_embed_footer_content | to_json }},
 
-  // Enables Fluxcord Analytics. This will send your instance details every hot even gonna explain it
+  // Enables Fluxcord Analytics. This will send your instance details every hour
+  // to our Gatolytics instance on https://gato.fluxcord.jbcrn.dev.
+  // This only sends guild counts, served user counts, total bridged messages and channels,
+  // if you use a self hosted Fluxer instance or not, and the Fluxcord version.
+  EnableAnalytics: {{ fluxcord_analytics | to_json }},
+
+  // The categories that the bot will log, remove any that you don't need.
+  // Categories: FLUXER, DISCORD, DB, META, VOICE, DEBUG
+  LoggingCategories: {{ fluxcord_logging_categories | to_json }},
+
+  // The list of MOTDs for the bot. If not specified or it is empty, it'll be disabled.
+  // Examples:
+  //  { name: "MOTD 1!" }
+  //  { name: "MOTD 2!", emoji: "✉️" },
+  //  { name: "MOTD 3!", emoji: { discord: "✉️", fluxer: { name: "customEmoji", id: "123456789000000" } } }
+  // or use { nontrinsic: true } and it will use https://nontrinsic.linerly.xyz
+  Motds: {{ fluxcord_motds | to_json }},
+
+  MaxBackfillMessages: {{ fluxcord_max_backfill_messages }},
+
+  // Uhm yeah backfills every message that was sent when the bot was down
+  StartupSyncEnabled: {{ fluxcord_startup_sync | to_json }},
+
+  // idk this is pretty obvious im not even gonna explain it
   TypingIndicatorEnabled: {{ fluxcord_typing_indicator | to_json }},
 
   // The prefix of the bot
