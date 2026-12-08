@@ -3,9 +3,36 @@
   roles:
     - ca
     - cpufreq
+  handlers:
+    - name: Restart systemd timer
+      ansible.builtin.systemd_service:
+        name: proxmox-backup-daily-update.timer
+        daemon_reload: true
+        state: restarted
   tasks:
     - name: Install sensors
       ansible.builtin.apt:
         update_cache: true
         name: lm-sensors
         state: present
+    - name: ACME
+      block:
+        # Disable random delay for proxmox-backup-daily-update.timer to avoid
+        # missing certificate renewal (likely with short-lived certificates).
+        # Randomize OnCalendar hour to avoid a "swarm" of updates.
+        - name: Create systemd drop-in directory
+          ansible.builtin.file:
+            path: /etc/systemd/system/proxmox-backup-daily-update.timer.d
+            mode: "0755" # drwxr-xr-x
+            state: directory
+        - name: Create schedule.conf
+          notify:
+            - Restart systemd timer
+          ansible.builtin.copy:
+            content: |
+              [Timer]
+              OnCalendar=
+              OnCalendar=*-*-* {{ '%02d' | format(24 | random(seed=inventory_hostname)) }}:00
+              RandomizedDelaySec=0
+            dest: /etc/systemd/system/proxmox-backup-daily-update.timer.d/schedule.conf
+            mode: "0644" # -rw-r--r--

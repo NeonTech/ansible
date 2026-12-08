@@ -1,6 +1,5 @@
 {
   "ansible.python.interpreterPath": "${workspaceFolder}/.venv/bin/python",
-  "python.useEnvironmentsExtension": false,
   "shellcheck.useWorkspaceRootAsCwd": true,
   "shellcheck.customArgs": ["-x"]
 }
