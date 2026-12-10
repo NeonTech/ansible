@@ -1,0 +1,11 @@
+- name: Restart proxmox-backup-daily-update timer
+  ansible.builtin.systemd_service:
+    name: proxmox-backup-daily-update.timer
+    daemon_reload: true
+    state: restarted
+
+- name: Restart pve-daily-update timer
+  ansible.builtin.systemd_service:
+    name: pve-daily-update.timer
+    daemon_reload: true
+    state: restarted

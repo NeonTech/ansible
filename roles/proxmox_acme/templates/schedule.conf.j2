@@ -1,0 +1,7 @@
+; Disable random delay to avoid missing certificate renewal.
+; Randomize OnCalendar hour to avoid "storm" of updates.
+
+[Timer]
+RandomizedDelaySec=0
+OnCalendar=
+OnCalendar=*-*-* {{ '%02d' | format(24 | random(seed=inventory_hostname)) }}:00

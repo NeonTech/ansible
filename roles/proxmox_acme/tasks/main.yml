@@ -1,0 +1,10 @@
+- name: Define package facts
+  ansible.builtin.package_facts:
+
+- name: PBS ACME
+  when: "'proxmox-backup-server' in ansible_facts.packages"
+  ansible.builtin.import_tasks: pbs.yml
+
+- name: PVE ACME
+  when: "'pve-manager' in ansible_facts.packages"
+  ansible.builtin.import_tasks: pve.yml
