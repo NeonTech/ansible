@@ -6,7 +6,7 @@
   ansible.builtin.deb822_repository:
     name: redis
     uris: https://packages.redis.io/deb
-    signed_by: https://packages.redis.io/gpg
+    signed_by: https://packages.redis.io/keys/deb
     types: [deb]
     suites: ["{{ ansible_facts['distribution_release'] }}"]
     components: [main]
