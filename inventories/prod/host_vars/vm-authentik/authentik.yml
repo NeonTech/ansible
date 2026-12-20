@@ -7,7 +7,7 @@ authentik_postgresql_host: postgresql.neontech.dev
 authentik_postgresql_password: "{{ vault_authentik_postgresql_password }}"
 
 # SSL
-authentik_ssl_ca: /usr/local/share/ca/{{ ca_fingerprint }}.crt
+authentik_ssl_ca: "{{ ca_certificate_remote }}"
 
 # Server/Worker
 authentik_secret_key: "{{ vault_authentik_secret_key }}"

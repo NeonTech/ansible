@@ -6,4 +6,4 @@ postgresql_user_id: 2074 # LDAP
 postgresql_password: "{{ vault_postgresql_password }}"
 
 # SSL
-postgresql_ssl_ca: /usr/local/share/ca/{{ ca_fingerprint }}.crt
+postgresql_ssl_ca: "{{ ca_certificate_remote }}"

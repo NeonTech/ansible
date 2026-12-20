@@ -1,3 +1,5 @@
+step_cli_state: present
+
 # Version
 step_cli_version: 0.31.0
 step_cli_os: linux

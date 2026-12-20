@@ -1,11 +1,14 @@
 - name: Register version
+  when: step_cli_state == "present"
   ansible.builtin.command: step version
   register: step_cli_version_cmd
   changed_when: false
   ignore_errors: true
 
 - name: (Re)install
-  when: step_cli_version_cmd.rc != 0 or "{} ({}/{})".format(step_cli_version, step_cli_os, step_cli_arch) not in step_cli_version_cmd.stdout
+  when:
+    - step_cli_state == "present"
+    - step_cli_version_cmd.rc != 0 or "{} ({}/{})".format(step_cli_version, step_cli_os, step_cli_arch) not in step_cli_version_cmd.stdout
   block:
     - name: Create temporary download file
       ansible.builtin.tempfile:
@@ -51,3 +54,27 @@
         dest: /usr/local/bin/{{ item.path | basename }}
         state: link
       loop: "{{ step_cli_bin.files }}"
+      loop_control:
+        label: "{{ item.path }}"
+
+- name: Uninstall
+  when: step_cli_state == "absent"
+  block:
+    - name: Register binaries
+      ansible.builtin.find:
+        path: /usr/local/step/bin
+        file_type: any
+      register: step_cli_bin
+    - name: Delete symbolic links with binaries
+      become: true
+      ansible.builtin.file:
+        path: /usr/local/bin/{{ item.path | basename }}
+        state: absent
+      loop: "{{ step_cli_bin.files }}"
+      loop_control:
+        label: "{{ item.path }}"
+    - name: Delete installation directory
+      become: true
+      ansible.builtin.file:
+        path: /usr/local/step
+        state: absent

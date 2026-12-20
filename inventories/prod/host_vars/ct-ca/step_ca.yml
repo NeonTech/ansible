@@ -1,7 +1,5 @@
 # CA
-step_ca_host: "{{ ca_host }}"
-step_ca_port: "{{ ca_port }}"
-step_ca_fingerprint: "{{ ca_fingerprint }}"
+step_ca_host: ca.neontech.dev
 
 # User
 step_ca_user_name: ca # LDAP

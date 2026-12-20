@@ -2,41 +2,50 @@
   ansible.builtin.setup:
     filter:
       - ansible_user_dir
-      - ansible_user_gid
-      - ansible_user_uid
 
-- name: Install
+- name: Delete legacy Step CLI configuration directory
   become: true
-  environment:
-    STEPPATH: "{{ ansible_facts['user_dir'] }}/.step"
-  ansible.builtin.command:
-    cmd: >-
-      step
-      ca
-      bootstrap
-      --ca-url https://{{ ca_host }}:{{ ca_port }}
-      --fingerprint {{ ca_fingerprint }}
-      --install
-    creates: "{{ ansible_facts['user_dir'] }}/.step"
-- name: Update .step owner and group
-  become: true
+  when: ca_step_cli_state == "absent"
   ansible.builtin.file:
     path: "{{ ansible_facts['user_dir'] }}/.step"
-    owner: "{{ ansible_facts['user_uid'] }}"
-    group: "{{ ansible_facts['user_gid'] }}"
-    recurse: true
-    state: directory
+    state: absent
 
-- name: Create share directory
+- name: Delete legacy CA share directory
   become: true
   ansible.builtin.file:
     path: /usr/local/share/ca
-    mode: "0755" # drwxr-xr-x
-    state: directory
-- name: Share root certificate
+    state: absent
+
+- name: Install ca-certificates
   become: true
+  ansible.builtin.apt:
+    update_cache: true
+    name: ca-certificates
+    state: present
+
+- name: Share certificates
+  become: true
+  when: item.state == "present"
   ansible.builtin.copy:
-    src: "{{ ansible_facts['user_dir'] }}/.step/certs/root_ca.crt"
-    remote_src: true
-    dest: /usr/local/share/ca/{{ ca_fingerprint }}.crt
+    content: "{{ item.content }}"
+    dest: /usr/local/share/ca-certificates/{{ item.name }}.crt
     mode: "0644" # -rw-r--r--
+  loop: "{{ ca_certificates }}"
+  loop_control:
+    label: "{{ item.name }}"
+  notify:
+    - Update CA certificates
+- name: Delete certificates
+  become: true
+  when: item.state == "absent"
+  ansible.builtin.file:
+    path: /usr/local/share/ca-certificates/{{ item.name }}.crt
+    state: absent
+  loop: "{{ ca_certificates }}"
+  loop_control:
+    label: "{{ item.name }}"
+  notify:
+    - Update CA certificates
+
+- name: Flush handlers
+  ansible.builtin.meta: flush_handlers
