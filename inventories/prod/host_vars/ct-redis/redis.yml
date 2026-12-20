@@ -14,3 +14,5 @@ redis_acl:
   discord: "on allcommands allkeys allchannels #{{ vault_redis_acl_discord_password | hash('sha256') }}"
   # TODO Apply principle of least privilege
   weblate: "on allcommands allkeys allchannels #{{ vault_redis_acl_weblate_password | hash('sha256') }}"
+  # TODO Apply principle of least privilege
+  paperless: "on allcommands allkeys allchannels #{{ vault_redis_acl_paperless_password | hash('sha256') }}"
