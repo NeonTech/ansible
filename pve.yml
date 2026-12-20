@@ -1,6 +1,7 @@
 - name: Proxmox Virtual Environment
   hosts: pve
   roles:
+    - ssh
     - ca
     - proxmox_acme
     - cpufreq

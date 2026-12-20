@@ -2,8 +2,8 @@
   become: true
   ansible.builtin.lineinfile:
     path: /etc/locale.gen
-    regexp: "^#*\\s*{{ os_locale }}.{{ os_encoding }} {{ os_encoding }}"
-    line: "{{ os_locale }}.{{ os_encoding }} {{ os_encoding }}"
+    regexp: "^#*\\s*{{ locale_name }}.{{ locale_encoding }} {{ locale_encoding }}"
+    line: "{{ locale_name }}.{{ locale_encoding }} {{ locale_encoding }}"
     state: present
 
 - name: Set default locale
@@ -11,7 +11,7 @@
   ansible.builtin.lineinfile:
     path: /etc/default/locale
     regexp: "^LANG="
-    line: LANG={{ os_locale }}.{{ os_encoding }}
+    line: LANG={{ locale_name }}.{{ locale_encoding }}
     state: present
   notify:
     - Apply default locale

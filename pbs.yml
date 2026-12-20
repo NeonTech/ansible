@@ -1,6 +1,7 @@
 - name: Proxmox Backup Server
   hosts: pbs
   roles:
+    - ssh
     - ca
     - proxmox_acme
     - cpufreq

@@ -1,10 +1,13 @@
 - name: Generate locales
+  become: true
   ansible.builtin.command: locale-gen
   changed_when: true
 
 - name: Reconfigure locales
+  become: true
   ansible.builtin.command: dpkg-reconfigure --frontend noninteractive locales
   changed_when: true
 
 - name: Reboot
+  become: true
   ansible.builtin.reboot:

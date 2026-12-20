@@ -3,6 +3,7 @@
   gather_facts: false
   roles:
     - pve_lxc
-    - os
+    - ssh
+    - locale
     - ca
     - fluxcord

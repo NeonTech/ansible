@@ -1,0 +1,9 @@
+- name: Disable password authentication
+  become: true
+  ansible.builtin.copy:
+    src: 00-disable-password-authentication.conf
+    dest: /etc/ssh/sshd_config.d/00-disable-password-authentication.conf
+    mode: "0644" # -rw-r--r--
+    validate: sshd -t -f %s
+  notify:
+    - Restart SSH
