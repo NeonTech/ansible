@@ -5,6 +5,7 @@
     - ca
     - proxmox_acme
     - cpufreq
+    - gpu
   tasks:
     - name: Install sensors
       ansible.builtin.apt:

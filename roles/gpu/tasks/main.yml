@@ -1,0 +1,8 @@
+- name: Install Intel GPU packages
+  when: gpu_driver == 'intel'
+  ansible.builtin.apt:
+    name:
+      - intel-media-va-driver
+      - intel-gpu-tools
+      - vainfo
+    state: present

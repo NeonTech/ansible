@@ -1,3 +1,4 @@
+# TODO Add mount point to LXC
 # TODO Add renderD128 device to LXC
 
 - name: Jellyfin
@@ -8,6 +9,7 @@
     - ssh
     - locale
     - ca
+    - gpu
     - jellyfin
     - nginx
     - certbot
