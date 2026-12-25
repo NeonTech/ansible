@@ -1,2 +1,0 @@
-# Override ca role default; step-cli should be installed with step-ca
-ca_step_cli_state: present

@@ -1,3 +1,1 @@
 ca_certificates: []
-# Uninstall step-cli which was required by legacy versions of this role.
-ca_step_cli_state: absent

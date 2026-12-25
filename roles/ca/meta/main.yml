@@ -1,3 +1,0 @@
-dependencies:
-  - role: step_cli
-    step_cli_state: "{{ ca_step_cli_state }}"
