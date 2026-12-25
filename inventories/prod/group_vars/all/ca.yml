@@ -1,7 +1,7 @@
 ca_certificates:
   - name: Certificate_Trans_Authority_Root_CA
-    content: "{{ lookup('file', 'ca-certificates/Certificate_Trans_Authority_Root_CA.crt', rstrip=false) }}"
+    content: "{{ lookup('ansible.builtin.file', project_dir ~ '/ca-certificates/Certificate_Trans_Authority_Root_CA.crt', rstrip=false) }}"
     state: present
 
-ca_certificate_local: ca-certificates/{{ ca_certificates[0].name }}.crt
+ca_certificate_local: "{{ project_dir }}/ca-certificates/{{ ca_certificates[0].name }}.crt"
 ca_certificate_remote: /usr/local/share/ca-certificates/{{ ca_certificates[0].name }}.crt

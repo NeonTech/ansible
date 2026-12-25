@@ -71,19 +71,19 @@
         - deploy
     - name: Template pre hooks
       ansible.builtin.template:
-        src: roles/{{ item }}/templates/_certbot-pre-hook.sh.j2
+        src: "{{ role_path }}/../{{ item }}/templates/_certbot-pre-hook.sh.j2"
         dest: /usr/local/bin/certbot-{{ item }}-pre-hook.sh
         mode: "0755" # -rwxr-xr-x
       loop: "{{ certbot_acme_hooks_pre }}"
     - name: Template post hooks
       ansible.builtin.template:
-        src: roles/{{ item }}/templates/_certbot-post-hook.sh.j2
+        src: "{{ role_path }}/../{{ item }}/templates/_certbot-post-hook.sh.j2"
         dest: /usr/local/bin/certbot-{{ item }}-post-hook.sh
         mode: "0755" # -rwxr-xr-x
       loop: "{{ certbot_acme_hooks_post }}"
     - name: Template deploy hooks
       ansible.builtin.template:
-        src: roles/{{ item }}/templates/_certbot-deploy-hook.sh.j2
+        src: "{{ role_path }}/../{{ item }}/templates/_certbot-deploy-hook.sh.j2"
         dest: /usr/local/bin/certbot-{{ item }}-deploy-hook.sh
         mode: "0755" # -rwxr-xr-x
       loop: "{{ certbot_acme_hooks_deploy }}"

@@ -14,7 +14,7 @@
         node: "{{ pve_cloudinit_node }}"
         vmid: "{{ pve_cloudinit_vmid }}"
         name: "{{ pve_cloudinit_hostname }}"
-        sshkeys: "{{ lookup('file', pve_cloudinit_ssh_public_key_file) }}"
+        sshkeys: "{{ lookup('ansible.builtin.file', pve_cloudinit_ssh_public_key_file) }}"
         # cloud-init
         ide:
           ide0: "{{ pve_cloudinit_storage }}:cloudinit"

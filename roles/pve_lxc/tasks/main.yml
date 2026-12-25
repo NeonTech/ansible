@@ -33,7 +33,7 @@
         vmid: "{{ pve_lxc_vmid }}"
         hostname: "{{ pve_lxc_hostname }}"
         unprivileged: true
-        pubkey: "{{ lookup('file', pve_lxc_ssh_public_key_file) }}"
+        pubkey: "{{ lookup('ansible.builtin.file', pve_lxc_ssh_public_key_file) }}"
         # Template
         ostemplate: "{{ pve_lxc_storage_fs }}:vztmpl/{{ pve_lxc_template }}"
         ostype: "{{ pve_lxc_template_type }}"

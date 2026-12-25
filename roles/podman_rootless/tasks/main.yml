@@ -45,7 +45,7 @@
 - name: Add SSH public key
   become: true
   ansible.posix.authorized_key:
-    key: "{{ lookup('file', podman_rootless_ssh_public_key_file) }}"
+    key: "{{ lookup('ansible.builtin.file', podman_rootless_ssh_public_key_file) }}"
     user: "{{ podman_rootless_user_name }}"
     state: present
 
