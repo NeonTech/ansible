@@ -1,2 +1,2 @@
-project_env: prod
+project_env: production
 project_dir: "{{ lookup('ansible.builtin.env', 'PWD') }}"
