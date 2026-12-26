@@ -8,7 +8,7 @@
 - name: (Re)install
   when:
     - step_cli_state == "present"
-    - step_cli_version_cmd.rc != 0 or "{} ({}/{})".format(step_cli_version, step_cli_os, step_cli_arch) not in step_cli_version_cmd.stdout
+    - step_cli_version_cmd.rc != 0 or (step_cli_version ~ " (" ~ step_cli_os ~ "/" ~ step_cli_arch ~ ")") not in step_cli_version_cmd.stdout
   block:
     - name: Create temporary download file
       ansible.builtin.tempfile:

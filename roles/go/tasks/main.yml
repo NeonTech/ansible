@@ -5,7 +5,7 @@
   ignore_errors: true
 
 - name: (Re)install
-  when: go_version_cmd.rc != 0 or "{} {}/{}".format(go_version, go_os, go_arch) not in go_version_cmd.stdout
+  when: go_version_cmd.rc != 0 or (go_version ~ " " ~ go_os ~ "/" ~ go_arch) not in go_version_cmd.stdout
   block:
     - name: Create temporary download file
       ansible.builtin.tempfile:

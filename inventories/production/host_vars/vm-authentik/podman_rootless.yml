@@ -1,2 +1,2 @@
 # SSH
-podman_rootless_ssh_public_key_file: "{{ '{}/ssh/{}/{}_{}.pub'.format(project_dir, project_env, inventory_hostname, authentik_user_name) }}"
+podman_rootless_ssh_public_key_file: "{{ project_dir ~ '/ssh/' ~ project_env ~ '/' ~ inventory_hostname ~ '_' ~ authentik_user_name ~ '.pub' }}"

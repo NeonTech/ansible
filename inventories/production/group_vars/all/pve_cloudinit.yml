@@ -8,7 +8,7 @@ pve_cloudinit_api_token: "{{ pve_api_token }}"
 
 # General
 pve_cloudinit_node: "{{ pve_node }}"
-pve_cloudinit_ssh_public_key_file: "{{ '{}/ssh/{}/{}_{}.pub'.format(project_dir, project_env, pve_cloudinit_hostname, ansible_ssh_user) }}"
+pve_cloudinit_ssh_public_key_file: "{{ project_dir ~ '/ssh/' ~ project_env ~ '/' ~ pve_cloudinit_hostname ~ '_' ~ ansible_ssh_user ~ '.pub' }}"
 
 # Storage
 pve_cloudinit_storage: "{{ pve_storage_shared }}"
