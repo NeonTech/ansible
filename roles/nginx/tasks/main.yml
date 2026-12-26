@@ -51,12 +51,16 @@
         dest: /etc/nginx/http.d/{{ item.key }}
         mode: "0644" # -rw-r--r--
       loop: "{{ nginx_http | dict2items }}"
+      loop_control:
+        label: "{{ item.key }}"
     - name: Create stream configuration
       ansible.builtin.copy:
         content: "{{ item.value }}"
         dest: /etc/nginx/stream.d/{{ item.key }}
         mode: "0644" # -rw-r--r--
       loop: "{{ nginx_stream | dict2items }}"
+      loop_control:
+        label: "{{ item.key }}"
     - name: Create configuration library
       ansible.builtin.copy:
         src: "{{ item }}"
